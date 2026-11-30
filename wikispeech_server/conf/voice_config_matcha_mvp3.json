@@ -58,6 +58,7 @@
             "engine":"matcha",
             "adapter":"adapters.matcha_piper_adapter",
 	    "skip_test": false,
+	    "textproc": "matcha_textproc_sv",
 	    "mapper": {
 		"from":"sv-se_ws-sampa-braxen",
 		"to":"sv-se_matcha_ipa_from_ws"
@@ -69,6 +70,7 @@
             "engine":"matcha",
             "adapter":"adapters.matcha_piper_adapter",
 	    "skip_test": false,
+	    "textproc": "matcha_textproc_sv",
 	    "default": true,
 	    "mapper": {
 		"from":"sv-se_ws-sampa-braxen",

@@ -388,7 +388,15 @@ def wikispeech():
         textprocessor_name = getParam("textprocessor", "default_textprocessor")
         voice_name = getParam("voice", "default_voice")
 
-        log.debug("WIKISPEECH CALL - LANG: %s, INPUT_TYPE: %s, OUTPUT_TYPE: %s, INPUT: %s" % (lang, input_type, output_type, input))
+        if textprocessor_name == "default_textprocessor":
+            for voice in voices:
+                if voice.name == voice_name and voice.textproc:
+                    textprocessor_name = voice.textproc
+                    break
+
+
+
+        log.debug("WIKISPEECH CALL - LANG: %s, INPUT_TYPE: %s, OUTPUT_TYPE: %s, INPUT: %s, VOICE: %s, TEXTPROC: %s" % (lang, input_type, output_type, input, voice_name, textprocessor_name))
 
         supported_languages = getSupportedLanguages()
 
@@ -817,6 +825,9 @@ def list_voices():
     for voice in voices:
         for vc in voice_configs:
             if vc["name"] == voice.name:
+                if "textproc" not in vc:
+                    textproc = getTextprocessorByName("default_textprocessor", vc["lang"])
+                    vc["textproc"] = textproc["name"]
                 v.append(vc)
     json_data = json.dumps(v)
     return Response(json_data, mimetype='application/json')

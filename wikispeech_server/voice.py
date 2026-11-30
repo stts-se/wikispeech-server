@@ -18,6 +18,7 @@ class Voice(object):
         self.lang = voice_config["lang"]
         self.engine = voice_config["engine"]
         self.adapter = voice_config["adapter"]
+        self.textproc = voice_config.get("textproc", None)
 
         if "skip_test" in voice_config and voice_config["skip_test"] == True:
             pass
