@@ -4,7 +4,7 @@ name: latest
 
 on:
   push:
-    branches: [ "master", "mvp_may_2026"]
+    branches: [ "master" ]
 
 permissions:
   contents: read
