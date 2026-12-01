@@ -211,7 +211,7 @@ if [ ! -f $textprocconfig ]; then
     printUsage
     exit 1
 fi
-uvicorn textproc_server:app --env-file $textprocconfig --port 8011 &> $logdir/textproc.log &
+uvicorn textproc_server_gen2:app --env-file $textprocconfig --port 8011 &> $logdir/textproc.log &
 
 # echo "[$CMD] TESTING -- not starting wikispeech" && exit 0
 

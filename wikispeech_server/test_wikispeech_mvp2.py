@@ -560,7 +560,7 @@ class TestBasics:
                     "g2p_method": "lexicon",
                     "orth": "trettio",
                     "pos": "RG NOM",
-                    "trans": "\" t r E .  t I U"
+                    "trans": "\" t r E .  t I . U"
                 }
             ]
         },
