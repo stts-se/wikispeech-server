@@ -1,6 +1,6 @@
 # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
 
-name: MVP3 Gen2
+name: latest
 
 on:
   push:
@@ -179,7 +179,7 @@ jobs:
        # Start textproc
        cd $GITROOT/wikispeech-tts-wrappers/textproc
        source .venv/bin/activate
-       uvicorn textproc_server_gen2:app --env-file config_mvp3_gen2.env --port $TEXTPROC_PORT &> $LOGS/textproc.log &
+       uvicorn textproc_server:app --env-file config_latest.env --port $TEXTPROC_PORT &> $LOGS/textproc.log &
        sleep 2
 
     - name: Start piper server
@@ -187,7 +187,7 @@ jobs:
        # Start piper
        cd $GITROOT/wikispeech-tts-wrappers/piper_server
        source .venv/bin/activate
-       uvicorn piper_server:app --env-file config_mvp3.env --port $PIPER_PORT &> $LOGS/piper.log & 
+       uvicorn piper_server:app --env-file config_latest.env --port $PIPER_PORT &> $LOGS/piper.log & 
        sleep 2
 
     - name: Start matcha server
@@ -195,7 +195,7 @@ jobs:
        # Start matcha
        cd $GITROOT/wikispeech-tts-wrappers/matcha_server
        source .venv/bin/activate
-       uvicorn matcha_server:app --env-file config_mvp3.env --port $MATCHA_PORT &> $LOGS/matcha.log & 
+       uvicorn matcha_server:app --env-file config_latest.env --port $MATCHA_PORT &> $LOGS/matcha.log & 
        sleep 10
 
     - name: Start wikispeech-server
@@ -207,7 +207,7 @@ jobs:
 
        # Start wikispeech-server
        sleep 20
-       python3 bin/wikispeech config_mvp3.conf &> $LOGS/wikispeech.log &
+       python3 bin/wikispeech config_latest.conf &> $LOGS/wikispeech.log &
        sleep 2
 
     - name: Log files
