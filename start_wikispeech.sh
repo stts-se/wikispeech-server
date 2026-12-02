@@ -16,6 +16,7 @@ defaultsleep=20
 defaultmatchaconfig=""
 defaultpiperconfig=""
 defaulttextprocconfig=""
+defaulttextprocserver="textproc_server"
 defaultwikispeechconfig=""
 
 doTail=0
@@ -25,6 +26,7 @@ lexserverappdir=$defaultlexserverappdir
 matchaconfig=$defaultmatchaconfig
 piperconfig=$defaultpiperconfig
 textprocconfig=$defaulttextprocconfig
+textprocserver=$defaulttextprocserver
 wikispeechconfig=$defaultwikispeechconfig
 sleep=$defaultsleep
 
@@ -36,6 +38,7 @@ printUsage() {
     echo "    -l logdir - log files folder (default $defaultlogdir)" >&2
     echo "    -s sleep - sleep seconds after starting sub-services before starting the main server (default $defaultsleep)" >&2
     echo "    -t textprocconfig - textproc config file (required)" >&2    
+    echo "    -r textprocserver - textproc server module in wikispeech-tts-wrappers/textproc (default $defaulttextprocserver; use textproc_server_gen1 for the gen1 configs config_mvp*.env)" >&2
     echo "    -p piperconfig - piper config file (required)" >&2    
     echo "    -m matchaconfig - matcha config file (optional)" >&2
     echo "    -w wikispeechconfig - wikispeech config file (required)" >&2
@@ -44,7 +47,7 @@ printUsage() {
 
 getoptsError=0
 
-while getopts "hTg:l:d:s:m:p:t:w:" opt; do
+while getopts "hTg:l:d:s:m:p:t:r:w:" opt; do
     case $opt in
 	h) printUsage && exit 1;;
 	T) doTail=1;;
@@ -68,6 +71,9 @@ while getopts "hTg:l:d:s:m:p:t:w:" opt; do
 	    ;;
 	t)
 	    textprocconfig=$OPTARG
+	    ;;
+	r)
+	    textprocserver=$OPTARG
 	    ;;
 	w)
 	    wikispeechconfig=$OPTARG
@@ -203,7 +209,7 @@ if [ ! -f $piperconfig ]; then
 fi
 uvicorn piper_server:app --env-file $piperconfig --port 8010 &> $logdir/piper.log &
 
-echo "[$CMD] starting textproc using config file $textprocconfig" >&2
+echo "[$CMD] starting textproc server $textprocserver using config file $textprocconfig" >&2
 cd $gitrepos/wikispeech-tts-wrappers/textproc
 source $PWD/.venv/bin/activate
 if [ ! -f $textprocconfig ]; then
@@ -211,7 +217,12 @@ if [ ! -f $textprocconfig ]; then
     printUsage
     exit 1
 fi
-uvicorn textproc_server_gen2:app --env-file $textprocconfig --port 8011 &> $logdir/textproc.log &
+if [ ! -f $textprocserver.py ]; then
+    echo "[$CMD] ERROR textproc server $textprocserver.py not found in $PWD (see option -r)"
+    printUsage
+    exit 1
+fi
+uvicorn $textprocserver:app --env-file $textprocconfig --port 8011 &> $logdir/textproc.log &
 
 # echo "[$CMD] TESTING -- not starting wikispeech" && exit 0
 

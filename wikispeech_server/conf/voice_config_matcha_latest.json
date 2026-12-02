@@ -76,6 +76,19 @@
 		"from":"sv-se_ws-sampa-braxen",
 		"to":"sv-se_matcha_ipa_from_ws"
 	    }
+	},
+	{
+            "lang":"sv",
+            "name":"sv_vc_m2f_onnx",
+            "engine":"matcha",
+            "adapter":"adapters.matcha_piper_adapter",
+	    "skip_test": false,
+	    "textproc": "matcha_textproc_sv",
+	    "default": false,
+	    "mapper": {
+		"from":"sv-se_ws-sampa-braxen",
+		"to":"sv-se_matcha_ipa_from_ws"
+	    }
 	}
     ]
 }
