@@ -39,6 +39,7 @@ jobs:
     - name: Install dependencies
       run: |
        curl -LsSf https://astral.sh/uv/install.sh | sh
+       sudo apt update
        sudo apt install opus-tools
        uv venv
        source .venv/bin/activate
