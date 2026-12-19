@@ -1,0 +1,44 @@
+# ADD_ENTRY	<WORD>	<TRANS>	<LANG>	<STATUS>	<SOURCE>
+# DELETE	<WORD>	<TRANS>
+# SET_PREFERRED	<WORD>	<TRANS>
+
+#? DELETE	vilket	" v I l . k @ t
+#ADD_ENTRY	vilket	"" v I l . k @ t	sv-se	unverified	err_inventory_2026
+
+ADD_ENTRY	wapitihjort	v a . "" p i: . t I . % j U rt	sv-se	unverified	err_inventory_2026
+ADD_ENTRY	wapitihjorten	v a . "" p i: . t I . % j U . rt @ en	sv-se	unverified	err_inventory_2026
+ADD_ENTRY	wapiti	v a . " p i: . t I	sv-se	unverified	err_inventory_2026
+ADD_ENTRY	vapitihjort	v a . "" p i: . t I . % j U rt	sv-se	unverified	err_inventory_2026
+ADD_ENTRY	vapitihjorten	v a . "" p i: . t I . % j U . rt @ en	sv-se	unverified	err_inventory_2026
+ADD_ENTRY	vapiti	v a . " p i: . t I	sv-se	unverified	err_inventory_2026
+ADD_ENTRY	sambarhjort	"" s a m . b a r . % j U rt	sv-se	unverified	err_inventory_2026
+ADD_ENTRY	sambarhjorten	"" s a m . b a r . % j U . rt @ en	sv-se	unverified	err_inventory_2026
+
+ADD_ENTRY	kvarstå	"" k v A: . % rs rt o:	sv-se	unverified	err_inventory_2026
+ADD_ENTRY	kvarstår	"" k v A: . % rs rt o: r	sv-se	unverified	err_inventory_2026
+SET_PREFERRED	kvarstå	"" k v A: . % rs rt o:
+SET_PREFERRED	kvarstår	"" k v A: . % rs rt o: r
+
+ADD_ENTRY	Alces	" a l . s e s	sv-se	unverified	err_inventory_2026
+ADD_ENTRY	växtcykel	"" V E k s t . % s y: . k @ l	sv-se	unverified	err_inventory_2026
+ADD_ENTRY	växtcykeln	"" V E k s t . % s y: . k @ l n	sv-se	unverified	err_inventory_2026
+
+ADD_ENTRY	smittspridningstopp	"" s m I t . s p r i: d . n I N s . % t O p	sv-se	unverified	err_inventory_2026
+
+ADD_ENTRY	IVA-inläggningar	"" i: . v a . I n . % l E . g n I N . a r
+ADD_ENTRY	IVA-inläggning	"" i: . v a . I n . % l E . g n I N
+
+SET_PREFERRED	fort	" f U rt
+SET_PREFERRED	hot	" h u: t
+SET_PREFERRED	kor	" k u: r
+SET_PREFERRED	landet	" l a n . d @ t
+SET_PREFERRED	af	" A: v
+SET_PREFERRED	parker	"" p a r . % k @ r
+SET_PREFERRED	året	" o: . r @ t
+SET_PREFERRED	loven	" l o: . v @ n
+
+ADD_ENTRY	Wuhan	v u: . " h a n	sv-se	unverified	err_inventory_2026
+SET_PREFERRED	Wuhan	v u: . " h a n
+
+ADD_ENTRY	nCoV	"" E n . % k O v
+
